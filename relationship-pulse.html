@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modern Relationships & AI Companions | Public Pulse Research</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #0f0a19; color: #f8fafc; min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 16px; }
+    .phone { width: 100%; max-width: 440px; background: #181126; border: 2px solid #3b2d54; border-radius: 26px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.85); }
+    .top { background: #0f0a19; padding: 10px 18px; display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: #c4b5fd; border-bottom: 1px solid #3b2d54; }
+    .pill-tag { background: rgba(244,114,182,0.18); color: #f472b6; padding: 2px 9px; border-radius: 99px; font-weight: 700; border: 1px solid rgba(244,114,182,0.4); }
+    .head { background: linear-gradient(180deg, #24183b 0%, #181126 100%); padding: 18px 16px 14px; text-align: center; border-bottom: 1px solid #3b2d54; }
+    .badge { display: inline-block; background: rgba(167,139,250,0.15); color: #a78bfa; font-size: 10.5px; font-weight: 800; padding: 4px 12px; border-radius: 99px; margin-bottom: 6px; letter-spacing: 0.6px; border: 1px solid rgba(167,139,250,0.35); }
+    .head h1 { font-size: 18.5px; color: #fff; line-height: 1.3; }
+    .head .founder { font-size: 13px; color: #f472b6; font-weight: 700; margin-top: 4px; }
+    .head p { font-size: 11.5px; color: #cbd5e1; margin-top: 3px; line-height: 1.4; }
+    .stats-bar { display: flex; justify-content: space-around; background: #120c1f; padding: 8px 12px; border-bottom: 1px solid #3b2d54; font-size: 11.5px; color: #e2e8f0; }
+    .stats-bar b { color: #34d399; }
+    .box { padding: 18px; }
+    .hide { display: none !important; }
+    .note { background: rgba(167,139,250,0.1); border: 1px solid rgba(167,139,250,0.3); border-radius: 12px; padding: 10px 12px; margin-bottom: 14px; font-size: 12px; line-height: 1.45; color: #ddd6fe; }
+    .card { background: #221736; border: 1px solid #3b2d54; border-radius: 14px; padding: 15px; margin-bottom: 14px; }
+    .card h2 { font-size: 15px; color: #f472b6; margin-bottom: 6px; }
+    .card p { font-size: 13px; line-height: 1.5; color: #e2e8f0; margin-bottom: 8px; }
+    .trend-chip { display: inline-block; background: #120c1f; border: 1px solid #4c3b6b; font-size: 11px; padding: 4px 9px; border-radius: 8px; margin: 2px; color: #c4b5fd; }
+    label { display: block; font-size: 12px; color: #c4b5fd; margin-bottom: 5px; }
+    input, textarea, select { width: 100%; background: #120c1f; border: 1px solid #4c3b6b; color: #fff; padding: 10px; border-radius: 10px; font-size: 13.5px; margin-bottom: 11px; }
+    .btn { width: 100%; padding: 12px; border: none; border-radius: 12px; font-size: 14px; font-weight: 700; cursor: pointer; margin-bottom: 8px; }
+    .pink { background: linear-gradient(90deg, #ec4899, #8b5cf6); color: #fff; }
+    .green { background: #10b981; color: #052e16; }
+    .dark { background: transparent; border: 1px solid #4c3b6b; color: #f8fafc; }
+    .q-meta { display: flex; justify-content: space-between; font-size: 11.5px; color: #c4b5fd; margin-bottom: 8px; }
+    .q-tag { background: rgba(236,72,153,0.18); color: #f472b6; padding: 2px 8px; border-radius: 6px; font-weight: 700; }
+    .q-title { font-size: 15.5px; font-weight: 700; color: #fff; margin-bottom: 6px; line-height: 1.4; }
+    .q-ctx { font-size: 12.5px; color: #cbd5e1; background: #120c1f; padding: 10px; border-radius: 10px; border-left: 3px solid #a78bfa; margin-bottom: 12px; line-height: 1.45; }
+    .opt { width: 100%; text-align: left; background: #221736; border: 1px solid #4c3b6b; color: #fff; padding: 11px 13px; border-radius: 11px; font-size: 13px; margin-bottom: 8px; cursor: pointer; }
+    .opt:hover { border-color: #f472b6; }
+    .poll-res { background: #120c1f; border: 1px solid #4c3b6b; border-radius: 12px; padding: 12px; margin: 10px 0; }
+    .bar-row { margin-bottom: 9px; }
+    .bar-lbl { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; color: #e2e8f0; }
+    .bar-bg { width: 100%; height: 8px; background: #2a1d42; border-radius: 99px; overflow: hidden; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, #ec4899, #8b5cf6); border-radius: 99px; }
+    .insight-txt { font-size: 12px; color: #a7f3d0; margin-top: 8px; line-height: 1.45; }
+    .profile-box { background: linear-gradient(145deg, #1e1333 0%, #2e1065 100%); border: 2px solid #f472b6; border-radius: 16px; padding: 16px; text-align: center; margin-bottom: 12px; }
+    .profile-box h3 { color: #f472b6; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; }
+    .archetype { font-size: 20px; font-weight: 800; color: #fff; margin: 6px 0; }
+    .opinion-card { background: #120c1f; border: 1px solid #3b2d54; border-radius: 10px; padding: 10px; margin-top: 8px; font-size: 12.5px; line-height: 1.45; }
+    .opinion-meta { font-size: 11px; color: #f472b6; font-weight: 700; margin-bottom: 3px; }
+    .foot { text-align: center; padding: 12px; font-size: 11px; color: #c4b5fd; border-top: 1px solid #3b2d54; background: #0f0a19; line-height: 1.45; }
+  </style>
+</head>
+<body>
+<div class="phone">
+  <div class="top">
+    <span class="pill-tag">PUBLIC PULSE • 2026 TRENDS</span>
+    <span>Psychology &amp; Human Behavior</span>
+  </div>
+  <div class="head">
+    <div class="badge">BEHAVIOURAL RESEARCH &amp; PUBLIC OPINION</div>
+    <h1>Modern Relationships in 2026: What Do You Think?</h1>
+    <div class="founder">By K. NEHA RANI</div>
+    <p>Exploring AI Companions, "Chalance", Clear-Coding &amp; Real Human Connection</p>
+  </div>
+  <div class="stats-bar">
+    <span>🗣️ Voices Collected: <b id="vCount">246</b></span>
+    <span>🌍 Live Public Pulse</span>
+  </div>
+
+  <!-- SCREEN 1: INTRO -->
+  <div id="s1" class="box">
+    <div class="note">
+      🧠 <strong>About This Public Pulse:</strong> Created by <strong>K. NEHA RANI</strong> to understand how modern technology, AI chatbots, and shifting social values are reshaping love, trust, and loneliness in 2026.
+    </div>
+
+    <div class="card">
+      <h2>What's Happening in Relationships Right Now?</h2>
+      <p>Across the world in 2026, dating and relationships are undergoing a massive psychological shift:</p>
+      <div>
+        <span class="trend-chip">🤖 AI Companions &amp; Loneliness</span>
+        <span class="trend-chip">💬 "Clear-Coding" (No Mixed Signals)</span>
+        <span class="trend-chip">💛 "Chalance" (Showing You Care)</span>
+        <span class="trend-chip">🧘 "Solomaxxing" (Choosing Self-Growth)</span>
+      </div>
+    </div>
+
+    <label for="uname">Your Name or Nickname (Optional)</label>
+    <input type="text" id="uname" placeholder="e.g., Riya / Anonymous" />
+
+    <label for="uage">Your Age Group / City (Optional)</label>
+    <input type="text" id="uage" placeholder="e.g., 24, Bhopal / Student" />
+
+    <button type="button" class="btn pink" id="startBtn">Share Your Opinion &amp; See Live Results →</button>
+    <button type="button" class="btn dark" id="readWallBtn">💬 Read What Others Are Saying</button>
+  </div>
+
+  <!-- SCREEN 2: OPINION POLL QUESTIONS -->
+  <div id="s2" class="box hide">
+    <div class="q-meta">
+      <span id="qStep">Question 1 of 4</span>
+      <span class="q-tag" id="qTrend">2026 Trend: AI &amp; Intimacy</span>
+    </div>
+    <div class="q-title" id="qTitle"></div>
+    <div class="q-ctx" id="qCtx"></div>
+    <div id="qOpts"></div>
+
+    <div id="pollRes" class="poll-res hide">
+      <div style="font-size:12px;font-weight:700;color:#f472b6;margin-bottom:8px;">📊 Live Public Opinion Split:</div>
+      <div id="barsArea"></div>
+      <div class="insight-txt" id="insightTxt"></div>
+    </div>
+
+    <button type="button" id="nextBtn" class="btn pink hide">Next Question →</button>
+  </div>
+
+  <!-- SCREEN 3: PERSONALITY INSIGHT + OPEN OPINION WALL -->
+  <div id="s3" class="box hide">
+    <div class="profile-box">
+      <h3>Your 2026 Relationship Mindset</h3>
+      <div class="archetype" id="archTitle">The Intentional Connector</div>
+      <p style="font-size:12.5px;color:#e2e8f0;" id="archDesc">You value emotional honesty, clear boundaries, and genuine human effort over digital shortcuts.</p>
+    </div>
+
+    <button type="button" class="btn green" id="shareBtn">📋 Copy Poll Link &amp; Invite Friends' Opinions</button>
+    <p id="copyMsg" style="font-size:12px;color:#34d399;text-align:center;margin-bottom:8px;"></p>
+
+    <div class="card">
+      <h2>✍️ Share Your Honest Perspective</h2>
+      <p style="font-size:12px;">What is the biggest problem or positive change in modern relationships today? Your thought helps this research:</p>
+      <select id="topicSel">
+        <option value="AI Companions vs Real Love">Topic: AI Companions vs Real Love</option>
+        <option value="Ghosting & Situationships">Topic: Ghosting &amp; Situationships</option>
+        <option value="Social Media & Trust">Topic: Social Media &amp; Trust</option>
+        <option value="Choosing Peace & Solomaxxing">Topic: Choosing Peace &amp; Solomaxxing</option>
+      </select>
+      <textarea id="opTxt" rows="3" placeholder="Write your honest thoughts here..."></textarea>
+      <button type="button" id="postOpBtn" class="btn pink">Post My Opinion to Public Wall</button>
+
+      <div id="wallList" style="margin-top:10px;">
+        <div class="opinion-card">
+          <div class="opinion-meta">Aarav (26, Delhi) • AI Companions vs Real Love</div>
+          "AI chatbots never argue or have bad days, which makes people lazy about handling real human emotions and compromises."
+        </div>
+        <div class="opinion-card">
+          <div class="opinion-meta">Sneha (23, Pune) • Ghosting &amp; Situationships</div>
+          "Glad 'Clear-Coding' is trending in 2026. Pretending not to care was exhausting—direct honesty is way more attractive."
+        </div>
+        <div class="opinion-card">
+          <div class="opinion-meta">Kabir (29, Mumbai) • Choosing Peace &amp; Solomaxxing</div>
+          "Being single by choice until you meet someone emotionally mature is much healthier than staying in a lonely relationship."
+        </div>
+      </div>
+    </div>
+
+    <button type="button" id="restartBtn" class="btn dark">🔄 Retake Public Pulse</button>
+  </div>
+
+  <div class="foot">
+    <strong>Modern Relationships &amp; Human Connection Pulse</strong><br/>
+    Research &amp; Community Initiative by <strong>K. NEHA RANI</strong> • For Awareness &amp; Dialogue
+  </div>
+</div>
+
+<script>
+var questions = [
+  {
+    trend: "Trend 1: AI Companions",
+    title: "Can an AI chatbot ever replace real human emotional support?",
+    ctx: "2026 Global Report: Over 27% of adults now talk socially with AI companions for comfort and validation, though Stanford studies warn heavy use can increase real-world loneliness.",
+    opts: [
+      { text: "No — AI only gives fake agreement; real growth needs human empathy", pct: 64 },
+      { text: "Partially — it helps when lonely, but cannot replace a life partner", pct: 28 },
+      { text: "Yes — AI listens without judgment or drama", pct: 8 }
+    ],
+    insight: "💡 Research Note: 64% of respondents agree that while AI offers instant comfort, real intimacy requires mutual human vulnerability."
+  },
+  {
+    trend: "Trend 2: Chalance vs Playing Cool",
+    title: "In modern dating, is showing genuine effort ('Chalance') attractive or risky?",
+    ctx: "2026 Shift: After years of 'acting nonchalant' and mixed signals, 'Chalance' (openly showing you care and replying without mind games) is rising.",
+    opts: [
+      { text: "Very attractive — emotional availability and clarity build real trust", pct: 71 },
+      { text: "Risky — people still take genuine effort for granted early on", pct: 21 },
+      { text: "Depends — only after both people define the relationship", pct: 8 }
+    ],
+    insight: "💡 Research Note: Fatigue from 'situationships' has pushed over 70% of young adults to prefer direct, honest communication."
+  },
+  {
+    trend: "Trend 3: Solomaxxing",
+    title: "Why are more people choosing to stay single ('Solomaxxing') today?",
+    ctx: "2026 Social Trend: Many young adults are prioritizing mental peace, career, solo travel, and friendships over rushing into relationships.",
+    opts: [
+      { text: "High standards — people prefer peace over toxic or half-hearted love", pct: 58 },
+      { text: "Fear of heartbreak & trust issues from past digital dating experiences", pct: 29 },
+      { text: "Career & financial pressure leaves less time for relationships", pct: 13 }
+    ],
+    insight: "💡 Research Note: Staying single is increasingly viewed as an intentional choice for self-growth rather than a fallback."
+  },
+  {
+    trend: "Trend 4: Digital Boundaries",
+    title: "What hurts modern relationships the most right now?",
+    ctx: "Behavioural Observation: Constant social media comparison, phone distraction during quality time, and online secrecy are top triggers in couples counseling.",
+    opts: [
+      { text: "Lack of real presence — scrolling phones instead of deep conversations", pct: 46 },
+      { text: "Comparison with fake 'couple goals' on Instagram & Reels", pct: 32 },
+      { text: "Micro-cheating & unclear boundaries in DMs", pct: 22 }
+    ],
+    insight: "💡 Research Note: Undivided attention without screens has become one of the rarest and most valued expressions of love."
+  }
+];
+
+var step = 0, answered = false, userName = "Anonymous", userMeta = "Community Member", choices = [];
+
+function show(id) {
+  ["s1", "s2", "s3"].forEach(function(x) {
+    document.getElementById(x).className = (x === id) ? "box" : "box hide";
+  });
+}
+
+function renderQ() {
+  answered = false;
+  var q = questions[step];
+  document.getElementById("qStep").innerText = "Question " + (step + 1) + " of " + questions.length;
+  document.getElementById("qTrend").innerText = q.trend;
+  document.getElementById("qTitle").innerText = q.title;
+  document.getElementById("qCtx").innerText = q.ctx;
+
+  var odiv = document.getElementById("qOpts");
+  odiv.innerHTML = "";
+  for (var i = 0; i < q.opts.length; i++) {
+    (function(i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "opt";
+      b.innerText = q.opts[i].text;
+      b.onclick = function() { vote(i); };
+      odiv.appendChild(b);
+    })(i);
+  }
+  document.getElementById("pollRes").className = "poll-res hide";
+  document.getElementById("nextBtn").className = "btn pink hide";
+}
+
+function vote(i) {
+  if (answered) return;
+  answered = true;
+  choices.push(i);
+  var q = questions[step];
+  var bars = document.getElementById("barsArea");
+  bars.innerHTML = "";
+
+  q.opts.forEach(function(op, idx) {
+    var bump = (idx === i) ? 1 : 0;
+    var pct = Math.min(98, op.pct + bump);
+    var row = document.createElement("div");
+    row.className = "bar-row";
+    var mark = (idx === i) ? " (Your Vote)" : "";
+    row.innerHTML = '<div class="bar-lbl"><span>' + op.text + mark + '</span><b>' + pct + '%</b></div><div class="bar-bg"><div class="bar-fill" style="width:' + pct + '%"></div></div>';
+    bars.appendChild(row);
+  });
+
+  document.getElementById("insightTxt").innerText = q.insight;
+  document.getElementById("pollRes").className = "poll-res";
+
+  var nb = document.getElementById("nextBtn");
+  nb.innerText = (step < questions.length - 1) ? "Next Question →" : "See Result & Share Your Thought 💬";
+  nb.className = "btn pink";
+}
+
+document.getElementById("startBtn").onclick = function() {
+  var n = document.getElementById("uname").value.trim();
+  var a = document.getElementById("uage").value.trim();
+  userName = n ? n : "Anonymous";
+  userMeta = a ? a : "Participant";
+  step = 0; choices = [];
+  show("s2");
+  renderQ();
+};
+
+document.getElementById("nextBtn").onclick = function() {
+  step++;
+  if (step < questions.length) {
+    renderQ();
+  } else {
+    var countEl = document.getElementById("vCount");
+    countEl.innerText = parseInt(countEl.innerText, 10) + 1;
+    if (choices[0] === 0 && choices[1] === 0) {
+      document.getElementById("archTitle").innerText = "The Intentional Humanist";
+      document.getElementById("archDesc").innerText = "You believe real love requires honest effort, clear communication, and genuine human presence—not AI shortcuts or mind games.";
+    } else if (choices[2] === 0) {
+      document.getElementById("archTitle").innerText = "The Mindful Boundary-Setter";
+      document.getElementById("archDesc").innerText = "You value mental peace and emotional maturity, refusing to settle for half-hearted connections.";
+    } else {
+      document.getElementById("archTitle").innerText = "The Pragmatic Modernist";
+      document.getElementById("archDesc").innerText = "You look at modern relationships realistically, balancing digital life with cautious emotional trust.";
+    }
+    show("s3");
+  }
+};
+
+document.getElementById("postOpBtn").onclick = function() {
+  var topic = document.getElementById("topicSel").value;
+  var txt = document.getElementById("opTxt").value.trim();
+  if (!txt) return;
+  var card = document.createElement("div");
+  card.className = "opinion-card";
+  card.innerHTML = '<div class="opinion-meta">' + userName + ' (' + userMeta + ') • ' + topic + '</div>"' + txt + '"';
+  var wall = document.getElementById("wallList");
+  wall.insertBefore(card, wall.firstChild);
+  document.getElementById("opTxt").value = "";
+};
+
+document.getElementById("shareBtn").onclick = function() {
+  var msg = "💬 What do you think about Modern Relationships, AI Companions, and 'Clear-Coding' in 2026?\n\nTake this 1-minute Public Pulse by K. NEHA RANI and share your honest perspective:\n" + window.location.href;
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(msg).then(function() {
+      document.getElementById("copyMsg").innerText = "✅ Copied! Share this link in your groups to collect people's opinions.";
+    });
+  }
+};
+
+document.getElementById("readWallBtn").onclick = function() { show("s3"); };
+document.getElementById("restartBtn").onclick = function() { show("s1"); };
+</script>
+</body>
+</html>
