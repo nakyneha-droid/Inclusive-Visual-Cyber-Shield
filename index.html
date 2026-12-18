@@ -3,134 +3,158 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Relationship Pulse &amp; Certificate | K. NEHA RANI</title>
+  <title>Relationship Pulse &amp; Live Counter | K. NEHA RANI</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: #0d0917; color: #f8fafc; min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 16px; }
-    .app-box { width: 100%; max-width: 440px; background: #171026; border: 2px solid #3c2b59; border-radius: 26px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.85); }
-    .top-strip { background: #0d0917; padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: #c4b5fd; border-bottom: 1px solid #3c2b59; }
-    .badge-live { background: rgba(244,114,182,0.18); color: #f472b6; padding: 3px 9px; border-radius: 99px; font-weight: 700; border: 1px solid rgba(244,114,182,0.4); }
-    .hero { background: linear-gradient(180deg, #25173d 0%, #171026 100%); padding: 18px 16px 14px; text-align: center; border-bottom: 1px solid #3c2b59; }
-    .sub-pill { display: inline-block; background: rgba(167,139,250,0.15); color: #a78bfa; font-size: 10.5px; font-weight: 800; padding: 4px 12px; border-radius: 99px; margin-bottom: 6px; border: 1px solid rgba(167,139,250,0.35); }
-    .hero h1 { font-size: 18px; color: #fff; line-height: 1.35; }
-    .author { font-size: 13px; color: #f472b6; font-weight: 700; margin-top: 4px; }
-    .hero p { font-size: 11.5px; color: #cbd5e1; margin-top: 3px; }
-    .counter-row { display: flex; justify-content: space-around; background: #110b1f; padding: 8px 12px; border-bottom: 1px solid #3c2b59; font-size: 11.5px; color: #e2e8f0; }
-    .counter-row b { color: #34d399; }
-    .pad { padding: 18px; }
+    body { background: #0b0714; color: #f8fafc; min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 14px; }
+    .shell { width: 100%; max-width: 430px; background: #160f24; border: 2px solid #3c2b59; border-radius: 24px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.85); }
+    .bar { background: #0b0714; padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: #c4b5fd; border-bottom: 1px solid #3c2b59; }
+    .tag-live { background: rgba(244,114,182,0.2); color: #f472b6; padding: 2px 9px; border-radius: 99px; font-weight: 700; display: inline-flex; align-items: center; gap: 5px; }
+    .dot { width: 7px; height: 7px; background: #34d399; border-radius: 50%; display: inline-block; }
+    .hdr { background: linear-gradient(180deg, #24163b 0%, #160f24 100%); padding: 16px; text-align: center; border-bottom: 1px solid #3c2b59; }
+    .hdr h1 { font-size: 18px; color: #fff; margin-bottom: 4px; }
+    .hdr .by { font-size: 13px; color: #f472b6; font-weight: 700; }
+    .hdr p { font-size: 11.5px; color: #cbd5e1; margin-top: 3px; }
+    .counts { display: flex; justify-content: space-around; background: #100a1c; padding: 10px 8px; border-bottom: 1px solid #3c2b59; font-size: 12px; }
+    .counts b { color: #34d399; font-size: 14px; }
+    .view { padding: 18px; }
     .hide { display: none !important; }
-    .info-banner { background: rgba(167,139,250,0.1); border: 1px solid rgba(167,139,250,0.3); border-radius: 12px; padding: 10px 12px; margin-bottom: 14px; font-size: 12px; line-height: 1.45; color: #ddd6fe; }
-    .panel { background: #211636; border: 1px solid #3c2b59; border-radius: 14px; padding: 14px; margin-bottom: 14px; }
-    .panel h2 { font-size: 15px; color: #f472b6; margin-bottom: 6px; }
-    .panel p { font-size: 12.5px; line-height: 1.5; color: #e2e8f0; margin-bottom: 8px; }
-    .chip { display: inline-block; background: #110b1f; border: 1px solid #4c3b6b; font-size: 11px; padding: 4px 9px; border-radius: 8px; margin: 2px; color: #c4b5fd; }
+    .box { background: #201536; border: 1px solid #3c2b59; border-radius: 14px; padding: 14px; margin-bottom: 14px; }
+    .box h2 { font-size: 15px; color: #f472b6; margin-bottom: 6px; }
+    .box p { font-size: 12.5px; line-height: 1.5; color: #e2e8f0; }
     label { display: block; font-size: 12px; color: #c4b5fd; margin-bottom: 5px; }
-    input, textarea, select { width: 100%; background: #110b1f; border: 1px solid #4c3b6b; color: #fff; padding: 10px; border-radius: 10px; font-size: 13.5px; margin-bottom: 11px; }
+    input, textarea, select { width: 100%; background: #100a1c; border: 1px solid #4c3b6b; color: #fff; padding: 10px; border-radius: 10px; font-size: 13.5px; margin-bottom: 11px; }
     .btn { width: 100%; padding: 12px; border: none; border-radius: 12px; font-size: 14px; font-weight: 700; cursor: pointer; margin-bottom: 8px; }
-    .btn-pink { background: linear-gradient(90deg, #ec4899, #8b5cf6); color: #fff; }
-    .btn-gold { background: #f59e0b; color: #090d16; }
-    .btn-green { background: #10b981; color: #052e16; }
-    .btn-ghost { background: transparent; border: 1px solid #4c3b6b; color: #f8fafc; }
-    .q-head { display: flex; justify-content: space-between; font-size: 11.5px; color: #c4b5fd; margin-bottom: 8px; }
-    .q-badge { background: rgba(236,72,153,0.18); color: #f472b6; padding: 2px 8px; border-radius: 6px; font-weight: 700; }
-    .q-ask { font-size: 15.5px; font-weight: 700; color: #fff; margin-bottom: 6px; line-height: 1.4; }
-    .q-note { font-size: 12.5px; color: #cbd5e1; background: #110b1f; padding: 10px; border-radius: 10px; border-left: 3px solid #a78bfa; margin-bottom: 12px; line-height: 1.45; }
-    .choice-btn { width: 100%; text-align: left; background: #211636; border: 1px solid #4c3b6b; color: #fff; padding: 11px 13px; border-radius: 11px; font-size: 13px; margin-bottom: 8px; cursor: pointer; }
-    .choice-btn:hover { border-color: #f472b6; }
-    .res-box { background: #110b1f; border: 1px solid #4c3b6b; border-radius: 12px; padding: 12px; margin: 10px 0; }
-    .bar-wrap { margin-bottom: 9px; }
-    .bar-top { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; color: #e2e8f0; }
-    .bar-track { width: 100%; height: 8px; background: #2a1d42; border-radius: 99px; overflow: hidden; }
-    .bar-val { height: 100%; background: linear-gradient(90deg, #ec4899, #8b5cf6); border-radius: 99px; }
-    .takeaway { font-size: 12px; color: #a7f3d0; margin-top: 8px; line-height: 1.45; }
-    .cert-frame { background: linear-gradient(145deg, #1b1030 0%, #2e1065 100%); border: 2px solid #fbbf24; border-radius: 16px; padding: 18px 14px; text-align: center; margin-bottom: 12px; }
-    .cert-tag { font-size: 10.5px; color: #fbbf24; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
-    .cert-frame h3 { color: #fff; font-size: 16px; margin-top: 4px; }
-    .cert-sub { font-size: 11.5px; color: #ddd6fe; margin-top: 4px; }
-    .cert-person { font-size: 22px; font-weight: 800; color: #f472b6; margin: 7px 0 3px; text-transform: capitalize; }
-    .cert-city { font-size: 11.5px; color: #cbd5e1; margin-bottom: 8px; }
-    .mindset-pill { display: inline-block; background: rgba(16,185,129,0.2); color: #34d399; border: 1px solid #10b981; padding: 4px 12px; border-radius: 99px; font-size: 11.5px; font-weight: 700; margin-bottom: 8px; }
-    .cert-desc { font-size: 11.5px; color: #e2e8f0; line-height: 1.45; margin-bottom: 8px; }
-    .cert-bottom { display: flex; justify-content: space-between; font-size: 10.5px; color: #c4b5fd; border-top: 1px dashed #4c3b6b; padding-top: 8px; margin-top: 8px; text-align: left; }
-    .cert-bottom div:last-child { text-align: right; color: #fff; }
-    .wall-item { background: #110b1f; border: 1px solid #3c2b59; border-radius: 10px; padding: 10px; margin-top: 8px; font-size: 12.5px; line-height: 1.45; }
-    .wall-meta { font-size: 11px; color: #f472b6; font-weight: 700; margin-bottom: 3px; }
-    .footer { text-align: center; padding: 12px; font-size: 11px; color: #c4b5fd; border-top: 1px solid #3c2b59; background: #0d0917; line-height: 1.45; }
+    .pink { background: linear-gradient(90deg, #ec4899, #8b5cf6); color: #fff; }
+    .gold { background: #f59e0b; color: #090d16; }
+    .green { background: #10b981; color: #052e16; }
+    .ghost { background: transparent; border: 1px solid #4c3b6b; color: #f8fafc; }
+    .q-top { display: flex; justify-content: space-between; font-size: 11.5px; color: #c4b5fd; margin-bottom: 8px; }
+    .q-title { font-size: 15.5px; font-weight: 700; margin-bottom: 8px; line-height: 1.4; }
+    .q-ctx { font-size: 12.5px; color: #cbd5e1; background: #100a1c; padding: 10px; border-radius: 10px; border-left: 3px solid #a78bfa; margin-bottom: 12px; line-height: 1.45; }
+    .opt { width: 100%; text-align: left; background: #201536; border: 1px solid #4c3b6b; color: #fff; padding: 11px 13px; border-radius: 11px; font-size: 13px; margin-bottom: 8px; cursor: pointer; }
+    .opt:hover { border-color: #f472b6; }
+    .res { background: #100a1c; border: 1px solid #4c3b6b; border-radius: 12px; padding: 12px; margin: 10px 0; }
+    .b-row { margin-bottom: 8px; }
+    .b-lbl { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; }
+    .b-bg { width: 100%; height: 8px; background: #2a1d42; border-radius: 99px; overflow: hidden; }
+    .b-fill { height: 100%; background: linear-gradient(90deg, #ec4899, #8b5cf6); border-radius: 99px; }
+    .cert { background: linear-gradient(145deg, #1b1030 0%, #2e1065 100%); border: 2px solid #fbbf24; border-radius: 16px; padding: 16px; text-align: center; margin-bottom: 12px; }
+    .cert h3 { color: #fbbf24; font-size: 14px; letter-spacing: 0.8px; text-transform: uppercase; }
+    .cname { font-size: 21px; font-weight: 800; color: #f472b6; margin: 6px 0 3px; }
+    .cmeta { font-size: 11.5px; color: #cbd5e1; margin-bottom: 8px; }
+    .cpill { display: inline-block; background: rgba(16,185,129,0.2); color: #34d399; border: 1px solid #10b981; padding: 4px 12px; border-radius: 99px; font-size: 11.5px; font-weight: 700; margin-bottom: 8px; }
+    .cfoot { display: flex; justify-content: space-between; font-size: 10.5px; color: #c4b5fd; border-top: 1px dashed #4c3b6b; padding-top: 8px; margin-top: 8px; text-align: left; }
+    .cfoot div:last-child { text-align: right; color: #fff; }
+    .post { background: #100a1c; border: 1px solid #3c2b59; border-radius: 10px; padding: 10px; margin-top: 8px; font-size: 12.5px; line-height: 1.45; }
+    .post b { color: #f472b6; font-size: 11px; display: block; margin-bottom: 3px; }
+    .ftr { text-align: center; padding: 11px; font-size: 11px; color: #c4b5fd; border-top: 1px solid #3c2b59; background: #0b0714; }
   </style>
 </head>
 <body>
-<div class="app-box">
-  <div class="top-strip">
-    <span class="badge-live">PUBLIC PULSE • FREE CERTIFICATE</span>
-    <span>Human Behaviour Study</span>
+<div class="shell">
+  <div class="bar"><span class="tag-live"><span class="dot"></span> LIVE GLOBAL COUNTER</span><span>🎓 Free Certificate</span></div>
+  <div class="hdr">
+    <h1>Modern Relationships Pulse</h1>
+    <div class="by">By K. NEHA RANI</div>
+    <p>Share your perspective &amp; download your free participation certificate</p>
   </div>
-  <div class="hero">
-    <div class="sub-pill">MODERN RELATIONSHIPS &amp; CONNECTION STUDY</div>
-    <h1>2026 Relationship Pulse: Share Your View</h1>
-    <div class="author">By K. NEHA RANI</div>
-    <p>Research &amp; Awareness Initiative on Modern Love, AI &amp; Emotional Trust</p>
-  </div>
-  <div class="counter-row">
-    <span>🗣️ Voices Shared: <b id="voiceNum">246</b></span>
-    <span>🎓 Free Certificates: <b id="certNum">246</b></span>
+  <div class="counts">
+    <span>👥 Total Participants: <b id="vNum">1</b></span>
+    <span>🎓 Certificates Issued: <b id="cNum">1</b></span>
   </div>
 
-  <div id="scr1" class="pad">
-    <div class="info-banner">
-      🎓 <strong>Free Participation Certificate:</strong> Complete this 1-minute research pulse by <strong>K. NEHA RANI</strong> to view live public opinion stats and download your personalized <strong>Certificate of Participation</strong>.
+  <div id="p1" class="view">
+    <div class="box">
+      <h2>Why This Study?</h2>
+      <p>Answer 4 quick questions on modern love, AI companions, clear communication, and digital boundaries—see live public votes and claim your free certificate.</p>
     </div>
-    <div class="panel">
-      <h2>Key Relationship Shifts Being Explored</h2>
-      <p>How are digital habits, AI tools, and changing expectations shaping human bonds today?</p>
-      <div>
-        <span class="chip">🤖 AI Chatbots &amp; Empathy</span>
-        <span class="chip">💬 Clear Communication</span>
-        <span class="chip">💛 Genuine Effort</span>
-        <span class="chip">🧘 Intentional Singlehood</span>
-      </div>
-    </div>
-    <label for="pName">Your Full Name (Printed on Free Certificate) *</label>
-    <input type="text" id="pName" placeholder="e.g., Riya Sharma" />
-    <label for="pCity">Age / City / Profession (Optional)</label>
-    <input type="text" id="pCity" placeholder="e.g., 24, Bhopal / Student" />
-    <button type="button" class="btn btn-pink" id="beginBtn">Start Pulse &amp; Claim Free Certificate →</button>
-    <button type="button" class="btn btn-ghost" id="jumpWallBtn">💬 Read Public Opinions</button>
+    <label for="inName">Your Full Name (For Free Certificate)</label>
+    <input type="text" id="inName" placeholder="Enter your name" />
+    <label for="inCity">City / Age / Role (Optional)</label>
+    <input type="text" id="inCity" placeholder="e.g., Bhopal, 24" />
+    <button type="button" class="btn pink" id="startBtn">Start Pulse &amp; Get Certificate →</button>
+    <button type="button" class="btn ghost" id="wallJumpBtn">💬 Read Public Opinions</button>
   </div>
 
-  <div id="scr2" class="pad hide">
-    <div class="q-head">
-      <span id="stepLbl">Question 1 of 4</span>
-      <span class="q-badge" id="topicLbl">Topic 1</span>
+  <div id="p2" class="view hide">
+    <div class="q-top"><span id="qCount">Question 1 of 4</span><span id="qTag">Topic</span></div>
+    <div class="q-title" id="qHead"></div>
+    <div class="q-ctx" id="qBody"></div>
+    <div id="qChoices"></div>
+    <div id="qResult" class="res hide">
+      <div id="qBars"></div>
+      <div id="qTip" style="font-size:12px;color:#a7f3d0;margin-top:6px;"></div>
     </div>
-    <div class="q-ask" id="askTxt"></div>
-    <div class="q-note" id="noteTxt"></div>
-    <div id="optList"></div>
-    <div id="resArea" class="res-box hide">
-      <div style="font-size:12px;font-weight:700;color:#f472b6;margin-bottom:8px;">📊 Live Opinion Breakdown:</div>
-      <div id="barList"></div>
-      <div class="takeaway" id="takeawayTxt"></div>
-    </div>
-    <button type="button" id="goNextBtn" class="btn btn-pink hide">Next Question →</button>
+    <button type="button" class="btn pink hide" id="nextBtn">Next Question →</button>
   </div>
 
-  <div id="scr3" class="pad hide">
-    <div class="cert-frame">
-      <div class="cert-tag">FREE RESEARCH PARTICIPATION CREDENTIAL</div>
+  <div id="p3" class="view hide">
+    <div class="cert">
       <h3>🏅 Certificate of Participation</h3>
-      <div class="cert-sub">Awarded with appreciation to</div>
-      <div class="cert-person" id="certPerson">Valued Participant</div>
-      <div class="cert-city" id="certCity">Community Contributor</div>
-      <div class="mindset-pill" id="mindsetBadge">Mindset: Intentional Connector</div>
-      <p class="cert-desc" id="mindsetText">For contributing valuable insights to the 2026 Modern Relationships &amp; Human Connection Study.</p>
-      <div class="cert-bottom">
-        <div>
-          Cert ID: <strong id="certIdTxt" style="color:#f472b6;">REL-2026-247</strong><br/>
-          Date: <span id="certDateTxt"></span>
-        </div>
-        <div>
-          <strong>K. NEHA RANI</strong><br/>
-          <span style="color:#c4b5fd;">Researcher &amp; Initiative Lead</span>
-        </div>
+      <div class="cname" id="outName">Valued Participant</div>
+      <div class="cmeta" id="outCity">Community Contributor</div>
+      <div class="cpill" id="outBadge">Mindset: Intentional Connector</div>
+      <p style="font-size:11.5px;color:#e2e8f0;">Awarded for contributing insights to the Modern Relationships &amp; Connection Pulse.</p>
+      <div class="cfoot">
+        <div>ID: <strong id="outId" style="color:#f472b6;">REL-2026-001</strong><br/>Date: <span id="outDate"></span></div>
+        <div><strong>K. NEHA RANI</strong><br/><span style="color:#c4b5fd;">Researcher &amp; Lead</span></div>
       </div>
     </div>
-    <button type="button" class="btn btn-gold" id="dlBtn">⬇️ Download Free Certificate Image</button>
+
+    <button type="button" class="btn gold" id="saveCertBtn">⬇️ Download Free Certificate Image</button>
+    <button type="button" class="btn green" id="shareLinkBtn">📋 Copy Link to Share</button>
+    <p id="shareStatus" style="font-size:12px;color:#34d399;text-align:center;margin-bottom:8px;"></p>
+
+    <div class="box">
+      <h2>✍️ Share Your Opinion</h2>
+      <select id="selTopic">
+        <option value="AI & Human Connection">AI &amp; Human Connection</option>
+        <option value="Honesty & Clear Boundaries">Honesty &amp; Clear Boundaries</option>
+        <option value="Self-Growth & Singlehood">Self-Growth &amp; Singlehood</option>
+        <option value="Social Media & Trust">Social Media &amp; Trust</option>
+      </select>
+      <textarea id="txtOpinion" rows="3" placeholder="Write your perspective here..."></textarea>
+      <button type="button" class="btn pink" id="addPostBtn">Post Opinion</button>
+      <div id="feedBox">
+        <div class="post"><b>Aarav (Delhi) • AI &amp; Human Connection</b>"AI tools always agree with us, which makes real human patience even more valuable."</div>
+        <div class="post"><b>Sneha (Pune) • Honesty &amp; Clear Boundaries</b>"Clear communication without mixed signals is the best shift in modern dating."</div>
+      </div>
+    </div>
+
+    <button type="button" class="btn ghost" id="redoBtn">🔄 Take Pulse Again</button>
+  </div>
+
+  <div class="ftr">Modern Relationships Pulse • By <strong>K. NEHA RANI</strong></div>
+</div>
+
+<canvas id="certCanvas" width="900" height="560" style="display:none;"></canvas>
+
+<script>
+var NS = "nakyneha_relationship_pulse_2026";
+var KEY = "participants";
+var liveTotal = 1;
+
+function showCount(val) {
+  liveTotal = val;
+  document.getElementById("vNum").innerText = val;
+  document.getElementById("cNum").innerText = val;
+}
+
+function loadGlobalCount() {
+  var saved = parseInt(localStorage.getItem("rel_pulse_cnt") || "1", 10);
+  showCount(saved);
+  fetch("https://counterapi.dev" + NS + "/" + KEY)
+    .then(function(r) { return r.json(); })
+    .then(function(d) {
+      if (d && typeof d.count === "number") {
+        localStorage.setItem("rel_pulse_cnt", d.count);
+        showCount(d.count);
+      }
+    }).catch(function() {});
+}
+
+function addGlobalCount(done) {
+  fetch("https://counterapi.dev" + NS + "/" + KEY + "/up")
+    .then(function(r) { return r.json(); })
+    .then(function(d) {
