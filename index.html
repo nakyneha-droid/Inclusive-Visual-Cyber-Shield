@@ -3,136 +3,135 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Relationship Pulse &amp; Live Counter | K. NEHA RANI</title>
+  <title>Inclusive Visual Cyber Shield | K. NEHA RANI</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: #0b0714; color: #f8fafc; min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 14px; }
-    .shell { width: 100%; max-width: 430px; background: #160f24; border: 2px solid #3c2b59; border-radius: 24px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.85); }
-    .bar { background: #0b0714; padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: #c4b5fd; border-bottom: 1px solid #3c2b59; }
-    .tag-live { background: rgba(244,114,182,0.2); color: #f472b6; padding: 2px 9px; border-radius: 99px; font-weight: 700; display: inline-flex; align-items: center; gap: 5px; }
-    .dot { width: 7px; height: 7px; background: #34d399; border-radius: 50%; display: inline-block; }
-    .hdr { background: linear-gradient(180deg, #24163b 0%, #160f24 100%); padding: 16px; text-align: center; border-bottom: 1px solid #3c2b59; }
+    body { background: #070d19; color: #f8fafc; min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 14px; }
+    .shell { width: 100%; max-width: 440px; background: #0f172a; border: 3px solid #38bdf8; border-radius: 24px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.9); }
+    .top-bar { background: #020617; padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: #bae6fd; border-bottom: 2px solid #1e293b; }
+    .pill-acc { background: #0284c7; color: #fff; padding: 3px 9px; border-radius: 99px; font-weight: 800; letter-spacing: 0.4px; }
+    .hdr { background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%); padding: 16px; text-align: center; border-bottom: 2px solid #1e293b; }
     .hdr h1 { font-size: 18px; color: #fff; margin-bottom: 4px; }
-    .hdr .by { font-size: 13px; color: #f472b6; font-weight: 700; }
+    .hdr .by { font-size: 13px; color: #38bdf8; font-weight: 800; }
     .hdr p { font-size: 11.5px; color: #cbd5e1; margin-top: 3px; }
-    .counts { display: flex; justify-content: space-around; background: #100a1c; padding: 10px 8px; border-bottom: 1px solid #3c2b59; font-size: 12px; }
-    .counts b { color: #34d399; font-size: 14px; }
+    .stats { display: flex; justify-content: space-around; background: #020617; padding: 10px 8px; border-bottom: 2px solid #1e293b; font-size: 12px; }
+    .stats b { color: #4ade80; font-size: 14px; }
     .view { padding: 18px; }
     .hide { display: none !important; }
-    .box { background: #201536; border: 1px solid #3c2b59; border-radius: 14px; padding: 14px; margin-bottom: 14px; }
-    .box h2 { font-size: 15px; color: #f472b6; margin-bottom: 6px; }
-    .box p { font-size: 12.5px; line-height: 1.5; color: #e2e8f0; }
-    label { display: block; font-size: 12px; color: #c4b5fd; margin-bottom: 5px; }
-    input, textarea, select { width: 100%; background: #100a1c; border: 1px solid #4c3b6b; color: #fff; padding: 10px; border-radius: 10px; font-size: 13.5px; margin-bottom: 11px; }
-    .btn { width: 100%; padding: 12px; border: none; border-radius: 12px; font-size: 14px; font-weight: 700; cursor: pointer; margin-bottom: 8px; }
-    .pink { background: linear-gradient(90deg, #ec4899, #8b5cf6); color: #fff; }
-    .gold { background: #f59e0b; color: #090d16; }
-    .green { background: #10b981; color: #052e16; }
-    .ghost { background: transparent; border: 1px solid #4c3b6b; color: #f8fafc; }
-    .q-top { display: flex; justify-content: space-between; font-size: 11.5px; color: #c4b5fd; margin-bottom: 8px; }
-    .q-title { font-size: 15.5px; font-weight: 700; margin-bottom: 8px; line-height: 1.4; }
-    .q-ctx { font-size: 12.5px; color: #cbd5e1; background: #100a1c; padding: 10px; border-radius: 10px; border-left: 3px solid #a78bfa; margin-bottom: 12px; line-height: 1.45; }
-    .opt { width: 100%; text-align: left; background: #201536; border: 1px solid #4c3b6b; color: #fff; padding: 11px 13px; border-radius: 11px; font-size: 13px; margin-bottom: 8px; cursor: pointer; }
-    .opt:hover { border-color: #f472b6; }
-    .res { background: #100a1c; border: 1px solid #4c3b6b; border-radius: 12px; padding: 12px; margin: 10px 0; }
-    .b-row { margin-bottom: 8px; }
-    .b-lbl { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; }
-    .b-bg { width: 100%; height: 8px; background: #2a1d42; border-radius: 99px; overflow: hidden; }
-    .b-fill { height: 100%; background: linear-gradient(90deg, #ec4899, #8b5cf6); border-radius: 99px; }
-    .cert { background: linear-gradient(145deg, #1b1030 0%, #2e1065 100%); border: 2px solid #fbbf24; border-radius: 16px; padding: 16px; text-align: center; margin-bottom: 12px; }
+    .card { background: #1e293b; border: 2px solid #334155; border-radius: 14px; padding: 14px; margin-bottom: 14px; }
+    .card h2 { font-size: 15px; color: #38bdf8; margin-bottom: 6px; }
+    .card p { font-size: 13px; line-height: 1.5; color: #e2e8f0; }
+    .icon-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 10px; text-align: center; }
+    .icon-box { background: #0f172a; border: 1.5px solid #38bdf8; border-radius: 10px; padding: 8px 4px; font-size: 11px; font-weight: 700; color: #e0f2fe; }
+    .icon-box span { display: block; font-size: 20px; margin-bottom: 3px; }
+    label { display: block; font-size: 12px; color: #bae6fd; margin-bottom: 5px; font-weight: 700; }
+    input, textarea, select { width: 100%; background: #020617; border: 2px solid #334155; color: #fff; padding: 10px; border-radius: 10px; font-size: 13.5px; margin-bottom: 11px; }
+    .btn { width: 100%; padding: 13px; border: none; border-radius: 12px; font-size: 14px; font-weight: 800; cursor: pointer; margin-bottom: 8px; }
+    .blue { background: #38bdf8; color: #020617; }
+    .gold { background: #fbbf24; color: #020617; }
+    .green { background: #22c55e; color: #020617; }
+    .ghost { background: transparent; border: 2px solid #475569; color: #f8fafc; }
+    .q-top { display: flex; justify-content: space-between; font-size: 12px; color: #bae6fd; margin-bottom: 8px; font-weight: 700; }
+    .visual-alert { background: #020617; border: 2.5px solid #f59e0b; border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+    .v-head { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; color: #fbbf24; margin-bottom: 8px; border-bottom: 1px solid #334155; padding-bottom: 6px; }
+    .v-msg { font-size: 13.5px; line-height: 1.5; color: #fff; margin-bottom: 8px; }
+    .v-cue { background: rgba(239,68,68,0.18); border: 1.5px solid #ef4444; color: #fecaca; padding: 8px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; }
+    .opt { width: 100%; text-align: left; background: #1e293b; border: 2px solid #475569; color: #fff; padding: 12px 13px; border-radius: 12px; font-size: 13.5px; margin-bottom: 9px; cursor: pointer; font-weight: 600; }
+    .opt:hover { border-color: #38bdf8; background: #26354d; }
+    .fb { border-radius: 12px; padding: 13px; margin: 10px 0; font-size: 13px; line-height: 1.5; white-space: pre-line; font-weight: 600; }
+    .fb-ok { background: rgba(34,197,94,0.18); border: 2px solid #22c55e; color: #dcfce7; }
+    .fb-bad { background: rgba(239,68,68,0.18); border: 2px solid #ef4444; color: #fee2e2; }
+    .cert { background: linear-gradient(145deg, #0f172a 0%, #1e3a8a 100%); border: 3px solid #fbbf24; border-radius: 16px; padding: 16px; text-align: center; margin-bottom: 12px; }
     .cert h3 { color: #fbbf24; font-size: 14px; letter-spacing: 0.8px; text-transform: uppercase; }
-    .cname { font-size: 21px; font-weight: 800; color: #f472b6; margin: 6px 0 3px; }
-    .cmeta { font-size: 11.5px; color: #cbd5e1; margin-bottom: 8px; }
-    .cpill { display: inline-block; background: rgba(16,185,129,0.2); color: #34d399; border: 1px solid #10b981; padding: 4px 12px; border-radius: 99px; font-size: 11.5px; font-weight: 700; margin-bottom: 8px; }
-    .cfoot { display: flex; justify-content: space-between; font-size: 10.5px; color: #c4b5fd; border-top: 1px dashed #4c3b6b; padding-top: 8px; margin-top: 8px; text-align: left; }
+    .cname { font-size: 21px; font-weight: 800; color: #38bdf8; margin: 6px 0 3px; }
+    .cmeta { font-size: 11.5px; color: #e2e8f0; margin-bottom: 8px; }
+    .cpill { display: inline-block; background: rgba(34,197,94,0.2); color: #4ade80; border: 1.5px solid #22c55e; padding: 4px 12px; border-radius: 99px; font-size: 11.5px; font-weight: 800; margin-bottom: 8px; }
+    .cfoot { display: flex; justify-content: space-between; font-size: 10.5px; color: #bae6fd; border-top: 1px dashed #60a5fa; padding-top: 8px; margin-top: 8px; text-align: left; }
     .cfoot div:last-child { text-align: right; color: #fff; }
-    .post { background: #100a1c; border: 1px solid #3c2b59; border-radius: 10px; padding: 10px; margin-top: 8px; font-size: 12.5px; line-height: 1.45; }
-    .post b { color: #f472b6; font-size: 11px; display: block; margin-bottom: 3px; }
-    .ftr { text-align: center; padding: 11px; font-size: 11px; color: #c4b5fd; border-top: 1px solid #3c2b59; background: #0b0714; }
+    .post { background: #020617; border: 1.5px solid #334155; border-radius: 10px; padding: 10px; margin-top: 8px; font-size: 12.5px; line-height: 1.45; }
+    .post b { color: #38bdf8; font-size: 11px; display: block; margin-bottom: 3px; }
+    .ftr { text-align: center; padding: 11px; font-size: 11px; color: #bae6fd; border-top: 2px solid #1e293b; background: #020617; }
   </style>
 </head>
 <body>
 <div class="shell">
-  <div class="bar"><span class="tag-live"><span class="dot"></span> LIVE GLOBAL COUNTER</span><span>🎓 Free Certificate</span></div>
+  <div class="top-bar"><span class="pill-acc">🤟 100% VISUAL • NO AUDIO NEEDED</span><span>🚨 Helpline: 1930</span></div>
   <div class="hdr">
-    <h1>Modern Relationships Pulse</h1>
-    <div class="by">By K. NEHA RANI</div>
-    <p>Share your perspective &amp; download your free participation certificate</p>
+    <h1>Inclusive Visual Cyber Shield</h1>
+    <div class="by">By K. NEHA RANI • The Human Firewall Initiative</div>
+    <p>Visual Scam Detection for Deaf &amp; Hard-of-Hearing Communities</p>
   </div>
-  <div class="counts">
-    <span>👥 Total Participants: <b id="vNum">1</b></span>
-    <span>🎓 Certificates Issued: <b id="cNum">1</b></span>
+  <div class="stats">
+    <span>👥 Defenders Trained: <b id="vNum">1</b></span>
+    <span>🎓 Free Certificates: <b id="cNum">1</b></span>
   </div>
 
   <div id="p1" class="view">
-    <div class="box">
-      <h2>Why This Study?</h2>
-      <p>Answer 4 quick questions on modern love, AI companions, clear communication, and digital boundaries—see live public votes and claim your free certificate.</p>
+    <div class="card">
+      <h2>👁️ Visual-First Cyber Protection</h2>
+      <p>Scammers often target Deaf &amp; Hard-of-Hearing users through text messages, fake video-relay calls, and QR codes. Learn 3 visual defense rules and earn your free certificate.</p>
+      <div class="icon-grid">
+        <div class="icon-box"><span>📹</span>Video Relay Traps</div>
+        <div class="icon-box"><span>📱</span>Screen-Share Scams</div>
+        <div class="icon-box"><span>🏛️</span>Fake Grant Links</div>
+      </div>
     </div>
     <label for="inName">Your Full Name (For Free Certificate)</label>
     <input type="text" id="inName" placeholder="Enter your name" />
-    <label for="inCity">City / Age / Role (Optional)</label>
-    <input type="text" id="inCity" placeholder="e.g., Bhopal, 24" />
-    <button type="button" class="btn pink" id="startBtn">Start Pulse &amp; Get Certificate →</button>
-    <button type="button" class="btn ghost" id="wallJumpBtn">💬 Read Public Opinions</button>
+    <label for="inCity">City / Community / Role (Optional)</label>
+    <input type="text" id="inCity" placeholder="e.g., Bhopal / Student" />
+    <button type="button" class="btn blue" id="startBtn">Start Visual Training →</button>
   </div>
 
   <div id="p2" class="view hide">
-    <div class="q-top"><span id="qCount">Question 1 of 4</span><span id="qTag">Topic</span></div>
-    <div class="q-title" id="qHead"></div>
-    <div class="q-ctx" id="qBody"></div>
-    <div id="qChoices"></div>
-    <div id="qResult" class="res hide">
-      <div id="qBars"></div>
-      <div id="qTip" style="font-size:12px;color:#a7f3d0;margin-top:6px;"></div>
+    <div class="q-top"><span id="qCount">Visual Scenario 1 of 3</span><span id="qScore">Score: 0/3</span></div>
+    <div class="visual-alert">
+      <div class="v-head" id="vTitle">⚠️ VISUAL ALERT</div>
+      <div class="v-msg" id="vBody"></div>
+      <div class="v-cue" id="vCue"></div>
     </div>
-    <button type="button" class="btn pink hide" id="nextBtn">Next Question →</button>
+    <div id="qChoices"></div>
+    <div id="qFeedback" class="hide"></div>
+    <button type="button" class="btn blue hide" id="nextBtn">Next Visual Scenario →</button>
   </div>
 
   <div id="p3" class="view hide">
     <div class="cert">
-      <h3>🏅 Certificate of Participation</h3>
-      <div class="cname" id="outName">Valued Participant</div>
-      <div class="cmeta" id="outCity">Community Contributor</div>
-      <div class="cpill" id="outBadge">Mindset: Intentional Connector</div>
-      <p style="font-size:11.5px;color:#e2e8f0;">Awarded for contributing insights to the Modern Relationships &amp; Connection Pulse.</p>
+      <h3>🛡️ Inclusive Cyber Defender Certificate</h3>
+      <div class="cname" id="outName">Cyber Defender</div>
+      <div class="cmeta" id="outCity">Community Member</div>
+      <div class="cpill" id="outScore">Score: 3/3 • Visual Shield Certified</div>
+      <p style="font-size:11.5px;color:#e2e8f0;">Completed the Visual Scam Detection Module under The Human Firewall Initiative.</p>
       <div class="cfoot">
-        <div>ID: <strong id="outId" style="color:#f472b6;">REL-2026-001</strong><br/>Date: <span id="outDate"></span></div>
-        <div><strong>K. NEHA RANI</strong><br/><span style="color:#c4b5fd;">Researcher &amp; Lead</span></div>
+        <div>ID: <strong id="outId" style="color:#38bdf8;">HFI-VIS-001</strong><br/>Date: <span id="outDate"></span></div>
+        <div><strong>K. NEHA RANI</strong><br/><span style="color:#bae6fd;">Founder, Human Firewall</span></div>
       </div>
     </div>
 
     <button type="button" class="btn gold" id="saveCertBtn">⬇️ Download Free Certificate Image</button>
     <button type="button" class="btn green" id="shareLinkBtn">📋 Copy Link to Share</button>
-    <p id="shareStatus" style="font-size:12px;color:#34d399;text-align:center;margin-bottom:8px;"></p>
+    <p id="shareStatus" style="font-size:12px;color:#4ade80;text-align:center;margin-bottom:8px;"></p>
 
-    <div class="box">
-      <h2>✍️ Share Your Opinion</h2>
-      <select id="selTopic">
-        <option value="AI & Human Connection">AI &amp; Human Connection</option>
-        <option value="Honesty & Clear Boundaries">Honesty &amp; Clear Boundaries</option>
-        <option value="Self-Growth & Singlehood">Self-Growth &amp; Singlehood</option>
-        <option value="Social Media & Trust">Social Media &amp; Trust</option>
-      </select>
-      <textarea id="txtOpinion" rows="3" placeholder="Write your perspective here..."></textarea>
-      <button type="button" class="btn pink" id="addPostBtn">Post Opinion</button>
+    <div class="card">
+      <h2>💬 Community Feedback &amp; Visual Tips</h2>
+      <textarea id="txtOpinion" rows="2" placeholder="Share a safety tip or feedback..."></textarea>
+      <button type="button" class="btn blue" id="addPostBtn">Post Feedback</button>
       <div id="feedBox">
-        <div class="post"><b>Aarav (Delhi) • AI &amp; Human Connection</b>"AI tools always agree with us, which makes real human patience even more valuable."</div>
-        <div class="post"><b>Sneha (Pune) • Honesty &amp; Clear Boundaries</b>"Clear communication without mixed signals is the best shift in modern dating."</div>
+        <div class="post"><b>Ananya (ISL Educator)</b>"Clear visual red flags without audio dependence make this super accessible for Deaf students!"</div>
       </div>
     </div>
 
-    <button type="button" class="btn ghost" id="redoBtn">🔄 Take Pulse Again</button>
+    <button type="button" class="btn ghost" id="redoBtn">🔄 Practice Again</button>
   </div>
 
-  <div class="ftr">Modern Relationships Pulse • By <strong>K. NEHA RANI</strong></div>
+  <div class="ftr">The Human Firewall Initiative • Inclusive Digital Safety by <strong>K. NEHA RANI</strong></div>
 </div>
 
 <canvas id="certCanvas" width="900" height="560" style="display:none;"></canvas>
 
 <script>
-var NS = "nakyneha_relationship_pulse_2026";
-var KEY = "participants";
+var NS = "nakyneha_inclusive_shield_2026";
+var KEY = "defenders";
 var liveTotal = 1;
 
 function showCount(val) {
@@ -142,13 +141,13 @@ function showCount(val) {
 }
 
 function loadGlobalCount() {
-  var saved = parseInt(localStorage.getItem("rel_pulse_cnt") || "1", 10);
+  var saved = parseInt(localStorage.getItem("vis_shield_cnt") || "1", 10);
   showCount(saved);
   fetch("https://counterapi.dev" + NS + "/" + KEY)
     .then(function(r) { return r.json(); })
     .then(function(d) {
       if (d && typeof d.count === "number") {
-        localStorage.setItem("rel_pulse_cnt", d.count);
+        localStorage.setItem("vis_shield_cnt", d.count);
         showCount(d.count);
       }
     }).catch(function() {});
@@ -156,5 +155,3 @@ function loadGlobalCount() {
 
 function addGlobalCount(done) {
   fetch("https://counterapi.dev" + NS + "/" + KEY + "/up")
-    .then(function(r) { return r.json(); })
-    .then(function(d) {
