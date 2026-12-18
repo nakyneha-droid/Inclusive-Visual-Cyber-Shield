@@ -152,6 +152,216 @@ function loadGlobalCount() {
       }
     }).catch(function() {});
 }
-
 function addGlobalCount(done) {
   fetch("https://counterapi.dev" + NS + "/" + KEY + "/up")
+    .then(function(r) { return r.json(); })
+    .then(function(d) {
+      var next = (d && typeof d.count === "number") ? d.count : (liveTotal + 1);
+      localStorage.setItem("vis_shield_cnt", next);
+      showCount(next);
+      done(next);
+    })
+    .catch(function() {
+      var next = liveTotal + 1;
+      localStorage.setItem("vis_shield_cnt", next);
+      showCount(next);
+      done(next);
+    });
+}
+
+var bank = [
+  {
+    head: "📹 SCENARIO 1: Fake Video-Relay / Sign Support Message",
+    body: "You receive a WhatsApp message: 'Hello, we are Bank Accessibility Support. To activate Deaf Video-Relay Banking, install AnyDesk screen-share app and show your ATM card on camera.'",
+    cue: "🚩 VISUAL RED FLAG: Requesting Screen-Share App + Card on Camera",
+    opts: [
+      { txt: "❌ Install AnyDesk and show card on video", ok: false, fb: "⚠️ DANGER! Screen-share apps let scammers see your screen and steal bank OTPs silently.\n\n✅ Visual Rule: Banks NEVER ask for screen-sharing or card photos on video." },
+      { txt: "✅ Block the number and visit your bank branch or official app", ok: true, fb: "✅ SAFE CHOICE! Never install screen-share apps (AnyDesk/TeamViewer) for unknown callers.\n\n🛡️ Visual Rule: Keep your screen private." }
+    ]
+  },
+  {
+    head: "🏛️ SCENARIO 2: Fake Accessibility Grant APK",
+    body: "A forwarded message in a community group says: 'Free ₹15,000 Disability & Student Digital Grant! Download Grant_Form_2026.apk file below and enter Aadhaar & UPI PIN to receive money.'",
+    cue: "🚩 VISUAL RED FLAG: .APK File Attachment + Asking for UPI PIN",
+    opts: [
+      { txt: "✅ Delete the .apk file — UPI PIN is NEVER needed to receive money", ok: true, fb: "✅ SPOT ON! Entering a UPI PIN always sends money OUT of your account, never IN.\n\n🛡️ Visual Rule: Never install .apk files from WhatsApp." },
+      { txt: "❌ Download the .apk file and enter UPI PIN for the grant", ok: false, fb: "⚠️ DANGER! Fake .apk files steal your SMS OTPs, and entering your UPI PIN transfers your money to the scammer." }
+    ]
+  },
+  {
+    head: "🛑 SCENARIO 3: Fake Police Text / Video Threat",
+    body: "An unknown number sends a scary text & badge photo: 'POLICE CYBER CELL: Your SIM card is blocked for illegal activity. Do not tell family. Pay ₹20,000 fine via QR code in 15 minutes or face arrest.'",
+    cue: "🚩 VISUAL RED FLAG: 'Do Not Tell Family' + 15-Minute QR Payment Threat",
+    opts: [
+      { txt: "❌ Scan the QR code quickly to avoid police trouble", ok: false, fb: "⚠️ DANGER! Police never collect fines via WhatsApp QR codes or threaten arrest over text messages." },
+      { txt: "✅ Show the message to a trusted family member & report on 1930 / cybercrime.gov.in", ok: true, fb: "✅ GREAT DEFENSE! Scammers try to isolate you from family so nobody warns you.\n\n🛡️ Visual Rule: Always pause, show a trusted person, and verify." }
+    ]
+  }
+];
+
+var step = 0, score = 0, locked = false, userName = "Cyber Defender", userCity = "Community Member", certId = "HFI-VIS-001", certDate = "";
+
+function goView(id) {
+  document.getElementById("p1").className = (id === "p1") ? "view" : "view hide";
+  document.getElementById("p2").className = (id === "p2") ? "view" : "view hide";
+  document.getElementById("p3").className = (id === "p3") ? "view" : "view hide";
+}
+
+function drawQuestion() {
+  locked = false;
+  var q = bank[step];
+  document.getElementById("qCount").innerText = "Visual Scenario " + (step + 1) + " of " + bank.length;
+  document.getElementById("qScore").innerText = "Score: " + score + "/" + bank.length;
+  document.getElementById("vTitle").innerText = q.head;
+  document.getElementById("vBody").innerText = q.body;
+  document.getElementById("vCue").innerText = q.cue;
+
+  var box = document.getElementById("qChoices");
+  box.innerHTML = "";
+  for (var i = 0; i < q.opts.length; i++) {
+    (function(idx) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "opt";
+      b.innerText = q.opts[idx].txt;
+      b.onclick = function() { selectOpt(idx); };
+      box.appendChild(b);
+    })(i);
+  }
+  document.getElementById("qFeedback").className = "hide";
+  document.getElementById("nextBtn").className = "btn blue hide";
+}
+
+function selectOpt(idx) {
+  if (locked) return;
+  locked = true;
+  var opt = bank[step].opts[idx];
+  if (opt.ok) score++;
+  document.getElementById("qScore").innerText = "Score: " + score + "/" + bank.length;
+
+  var fb = document.getElementById("qFeedback");
+  fb.className = "fb " + (opt.ok ? "fb-ok" : "fb-bad");
+  fb.innerText = opt.fb;
+
+  var nb = document.getElementById("nextBtn");
+  nb.innerText = (step < bank.length - 1) ? "Next Visual Scenario →" : "Claim Free Certificate 🏅";
+  nb.className = "btn blue";
+}
+
+document.getElementById("startBtn").onclick = function() {
+  var n = document.getElementById("inName").value.trim();
+  var c = document.getElementById("inCity").value.trim();
+  userName = n ? n : "Cyber Defender";
+  userCity = c ? c : "Community Member";
+  step = 0;
+  score = 0;
+  goView("p2");
+  drawQuestion();
+};
+
+document.getElementById("nextBtn").onclick = function() {
+  step++;
+  if (step < bank.length) {
+    drawQuestion();
+  } else {
+    var nb = document.getElementById("nextBtn");
+    nb.innerText = "Generating Certificate...";
+    nb.disabled = true;
+
+    addGlobalCount(function(newCount) {
+      nb.disabled = false;
+      var pad = String(newCount).padStart(3, "0");
+      certId = "HFI-VIS-" + pad;
+      certDate = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+
+      document.getElementById("outName").innerText = userName;
+      document.getElementById("outCity").innerText = userCity;
+      document.getElementById("outScore").innerText = "Score: " + score + "/" + bank.length + " • Visual Shield Certified";
+      document.getElementById("outId").innerText = certId;
+      document.getElementById("outDate").innerText = certDate;
+      goView("p3");
+    });
+  }
+};
+
+document.getElementById("saveCertBtn").onclick = function() {
+  var c = document.getElementById("certCanvas");
+  var ctx = c.getContext("2d");
+  ctx.fillStyle = "#0f172a";
+  ctx.fillRect(0, 0, 900, 560);
+  ctx.strokeStyle = "#fbbf24";
+  ctx.lineWidth = 8;
+  ctx.strokeRect(20, 20, 860, 520);
+
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#fbbf24";
+  ctx.font = "bold 18px sans-serif";
+  ctx.fillText("THE HUMAN FIREWALL INITIATIVE • INCLUSIVE CYBER SAFETY", 450, 85);
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "bold 36px sans-serif";
+  ctx.fillText("Visual Cyber Shield Certificate", 450, 140);
+
+  ctx.fillStyle = "#bae6fd";
+  ctx.font = "18px sans-serif";
+  ctx.fillText("Awarded with appreciation to", 450, 190);
+
+  ctx.fillStyle = "#38bdf8";
+  ctx.font = "bold 44px sans-serif";
+  ctx.fillText(userName, 450, 250);
+
+  ctx.fillStyle = "#e2e8f0";
+  ctx.font = "18px sans-serif";
+  ctx.fillText(userCity + "  •  Score: " + score + "/" + bank.length, 450, 290);
+
+  ctx.fillStyle = "#cbd5e1";
+  ctx.font = "17px sans-serif";
+  ctx.fillText("For completing the Visual Scam Detection & Digital Safety Module.", 450, 345);
+
+  ctx.textAlign = "left";
+  ctx.fillStyle = "#bae6fd";
+  ctx.font = "16px sans-serif";
+  ctx.fillText("Defender #" + liveTotal + "  |  ID: " + certId, 80, 460);
+  ctx.fillText("Date: " + certDate, 80, 488);
+
+  ctx.textAlign = "right";
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "bold 20px sans-serif";
+  ctx.fillText("K. NEHA RANI", 820, 460);
+  ctx.fillStyle = "#38bdf8";
+  ctx.font = "15px sans-serif";
+  ctx.fillText("Founder, The Human Firewall Initiative", 820, 488);
+
+  var a = document.createElement("a");
+  a.download = "Visual_Cyber_Shield_" + userName.replace(/\s+/g, "_") + ".png";
+  a.href = c.toDataURL("image/png");
+  a.click();
+};
+
+document.getElementById("addPostBtn").onclick = function() {
+  var msg = document.getElementById("txtOpinion").value.trim();
+  if (!msg) return;
+  var div = document.createElement("div");
+  div.className = "post";
+  div.innerText = userName + " (" + userCity + ")\n\"" + msg + "\"";
+  var feed = document.getElementById("feedBox");
+  feed.insertBefore(div, feed.firstChild);
+  document.getElementById("txtOpinion").value = "";
+};
+
+document.getElementById("shareLinkBtn").onclick = function() {
+  var text = "🤟 Test the 100% Visual Cyber Scam Simulator for Deaf & Hard-of-Hearing Communities by K. NEHA RANI and claim your free certificate: " + window.location.href;
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(function() {
+      document.getElementById("shareStatus").innerText = "✅ Link copied! Ready to share.";
+    });
+  }
+};
+
+document.getElementById("redoBtn").onclick = function() { goView("p1"); };
+
+loadGlobalCount();
+</script>
+</body>
+</html>
+
